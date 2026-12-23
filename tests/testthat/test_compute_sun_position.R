@@ -82,3 +82,15 @@ test_that("warning on providing lat,long vectors rather than scalars",{
   ans1 <- computeSunPosition(times, latDeg = latDeg[1], longDeg = longDeg[1])
   expect_equal(ans0, ans1)
 })
+
+test_that("warning reports the actual non-scalar argument length",{
+  times <- ISOdate(2018, 11, 21, 0, tz = "Etc/GMT-1")
+  expect_warning(
+    computeSunPosition(times, latDeg = c(50, 51), longDeg = 11),
+    "Expected latDeg to be a scalar value, but was length 2\\. Using the first value\\."
+  )
+  expect_warning(
+    computeSunPosition(times, latDeg = 50, longDeg = c(11, 12, 13)),
+    "Expected longDeg to be a scalar value, but was length 3\\. Using the first value\\."
+  )
+})

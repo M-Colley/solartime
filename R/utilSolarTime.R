@@ -13,7 +13,7 @@ computeSunPosition <- function(
   # express same time in different time zone for correct doy and hour
   if(length(latDeg) != 1) {
     warning("Expected latDeg to be a scalar value, but was length ",
-            length(longDeg), ". Using the first value.")
+            length(latDeg), ". Using the first value.")
     latDeg = latDeg[1]
   }
   if(length(longDeg) != 1) {
